@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script>
+// 字體大小：先套用，畫面才不會先小後大（預設「大」）
+try { document.documentElement.dataset.fs = localStorage.getItem('tr-fs') || 'l'; } catch (e) { document.documentElement.dataset.fs = 'l'; }
 // ★ 部署後把 Apps Script 網頁應用程式網址（…/exec）填在這裡。留空＝示範模式（資料只存在這支手機）。
 window.TRIP_API = 'https://script.google.com/macros/s/AKfycbxiQl2d1gOHQKDT_5kRUTyR9OU4tXgBrxk2HNRf-XXwda2P_FopIwcMklQMLhnDYoGfOg/exec';
 </script>
@@ -21,26 +23,26 @@ window.TRIP_API = 'https://script.google.com/macros/s/AKfycbxiQl2d1gOHQKDT_5kRUT
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 "Libre Franklin","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 main{max-width:640px;margin:0 auto;padding:0 16px 48px}
-#status{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--teal);background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
+#status{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px;font-size:0.875rem;font-weight:700;color:var(--teal);background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
 #status.warn{color:var(--claret)}
 header{padding:20px 0 8px}
-h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:0;font-weight:800}
-.date{font-size:18px;font-weight:700;margin-top:6px}
-.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+h1{font-size:clamp(2rem,8vw,2.75rem);line-height:1.05;margin:0;font-weight:800}
+.date{font-size:1.125rem;font-weight:700;margin-top:6px}
+.note{font-size:0.8125rem;color:var(--mute);margin:6px 0 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
-h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2{font-size:1.125rem;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:14px;font-weight:700;color:var(--mute)}
+label{display:block;font-size:0.875rem;font-weight:700;color:var(--mute)}
 label>select,label>input,label>.row{margin-top:4px}
-select,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:8px 10px}
+select,input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:8px 10px}
 select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .row{display:flex;gap:8px}
 .row>select,.row>input{flex:1;min-width:0}
 .row.tcol{flex-direction:column}
 .row.tcol>button.now{justify-content:center;width:100%}
-input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;line-height:30px}
+input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;line-height:1.875rem}
 input[type=time]::-webkit-date-and-time-value{text-align:left}
 button{font:inherit;font-weight:700;border-radius:10px;min-height:48px;padding:0 14px;cursor:pointer;border:1.5px solid var(--teal);background:transparent;color:var(--teal)}
 button.solid{background:var(--teal);color:var(--tealink)}
@@ -48,14 +50,14 @@ button.pin{width:48px;padding:0;flex:none;display:grid;place-items:center}
 button.pin[aria-busy=true]{opacity:.5}
 button.now{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 12px;white-space:nowrap}
 button.ghost{border-color:var(--line);color:var(--mute)}
-button.del{border:0;color:var(--claret);min-height:40px;padding:0 6px;margin-left:auto;font-size:14px}
+button.del{border:0;color:var(--claret);min-height:40px;padding:0 6px;margin-left:auto;font-size:0.875rem}
 button:disabled{opacity:.5;cursor:default}
-.calc{font-size:15px;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg)}
-.calc b{font-size:24px}
+.calc{font-size:0.9375rem;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.calc b{font-size:1.5rem}
 .trip{border-left:5px solid var(--teal)}
 .seg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
-.seg h3{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--claret);color:var(--card)}
+.seg h3{font-size:0.9375rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:0.8125rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--claret);color:var(--card)}
 .tag.gps{background:transparent;border:1px solid var(--teal);color:var(--teal);font-weight:500}
 .tag.fix{background:transparent;border:1px solid var(--teal);color:var(--teal)}
 .tag.temp{background:var(--teal);color:var(--tealink)}
@@ -63,28 +65,44 @@ button:disabled{opacity:.5;cursor:default}
 .seg-toggle{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--teal);border-radius:10px;overflow:hidden;margin-top:4px}
 .seg-toggle button{border:0;border-radius:0;color:var(--teal)}
 .seg-toggle button[aria-pressed=true]{background:var(--teal);color:var(--tealink)}
-.err{color:var(--claret);font-size:14px;font-weight:700;margin-top:6px}
+.seg-toggle.c3{grid-template-columns:1fr 1fr 1fr}
+input:disabled{opacity:.4}
+.err{color:var(--claret);font-size:0.875rem;font-weight:700;margin-top:6px}
 .bad{border-color:var(--claret)!important}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .actions button{flex:1}
-.big-btn{width:100%;min-height:56px;font-size:18px;margin-top:18px}
-#errors li{color:var(--claret);font-weight:700;font-size:15px}
+.big-btn{width:100%;min-height:56px;font-size:1.125rem;margin-top:18px}
+#errors li{color:var(--claret);font-weight:700;font-size:0.9375rem}
 .who{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lbl{font-size:14px;font-weight:700;color:var(--mute)}
-.big{font-size:26px;font-weight:800;line-height:1.2}
+.lbl{font-size:0.875rem;font-weight:700;color:var(--mute)}
+.big{font-size:1.625rem;font-weight:800;line-height:1.2}
 .truckbox{margin:12px 0;padding:12px;border-radius:10px;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.truckbox .sub2{flex-basis:100%;font-size:14px;color:var(--mute)}
+.truckbox .sub2{flex-basis:100%;font-size:0.875rem;color:var(--mute)}
 .banner{border-color:var(--claret);background:var(--card)}
 .banner p{margin:0 0 4px;font-weight:700;color:var(--claret)}
 .done{border-color:var(--teal)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:0.875rem}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:700}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,480px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:15px;display:none;z-index:9}
-.demo{font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,480px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:0.9375rem;display:none;z-index:9}
+.demo{font-size:0.875rem;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+@media(max-width:600px){table{font-size:0.8125rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* 字體大小：html 的 data-fs 決定基準字級，全頁跟著放大 */
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-fs="l"]{font-size:19px}
+html[data-fs="xl"]{font-size:22px}
+html[data-fs="xl"] .grid{grid-template-columns:minmax(0,1fr)}
+header .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button.gear{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;padding:0 12px}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet[hidden]{display:none}
+.sheet-in{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.fs .seg-toggle{grid-template-columns:1fr 1fr 1fr;margin-top:0}
+.fs .seg-toggle button{min-height:56px;padding:0 4px}
+.fs button[data-fs="m"]{font-size:16px}.fs button[data-fs="l"]{font-size:19px}.fs button[data-fs="xl"]{font-size:22px}
+.fs-demo{margin:14px 0 6px;padding:12px;border-radius:10px;background:var(--bg);font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -92,7 +110,7 @@ th{color:var(--mute);font-weight:700}
 <main>
 <div id="status" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>載入中…</span></div>
 <header>
-  <h1>行車日報</h1>
+  <div class="hrow"><h1>行車日報</h1><button type="button" class="ghost gear" id="openSet" aria-label="設定"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>設定</button></div>
   <div class="date" id="date"></div>
   <div class="demo" id="demoNote" hidden>示範模式：資料只存在這支手機。測試帳號 <b>0912345678</b>，臨時密碼 <b>135790</b>（第一次登入要改密碼）。示範模式的定位按鈕會模擬帶入地點。</div>
 </header>
@@ -147,6 +165,20 @@ th{color:var(--mute);font-weight:700}
   </section>
 
   <div class="actions" style="margin-top:28px"><button class="ghost" id="logout" type="button">登出</button></div>
+</div>
+<div id="setView" class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="sheet-in">
+    <h1 id="setTitle">設定</h1>
+    <section>
+      <h2>字體大小</h2>
+      <div class="fs" role="group" aria-label="字體大小">
+        <div class="seg-toggle"><button type="button" data-fs="m">標準</button><button type="button" data-fs="l">大</button><button type="button" data-fs="xl">特大</button></div>
+      </div>
+      <p class="fs-demo">預覽：第 1 車次　半拖車 69　載重 25000 公斤</p>
+      <p class="note">只改這支手機的顯示，不影響其他人。</p>
+    </section>
+    <button type="button" class="big-btn solid" id="closeSet">完成</button>
+  </div>
 </div>
 </main>
 <div id="toast" role="status"></div>
@@ -230,7 +262,8 @@ const today = () => ymd(new Date());
 const places = () => (S && S.options && S.options.places) || [];
 const shop = n => places().some(p => p.n === n && p.type === 'shop');
 const newSeg = from => ({from: from || '', to:'', dep:'', arr:'', fromBy:'', toBy:'', fromGeo:null, toGeo:null});
-const newTrip = (from, trailer) => ({trailer: trailer || '', load:'', tarp:false, segs:[newSeg(from)]});
+const CARGO = ['原紙','廢紙','空車'];
+const newTrip = (from, trailer) => ({trailer: trailer || '', cargo:'原紙', load:'', tarp:false, segs:[newSeg(from)]});
 const newReport = date => ({date, out: (S && S.truck && S.truck.lastBack) || '', back:'', submitted:false, trips:[newTrip((places()[0] || {}).n || '')]});
 function saveDraft() { ls.set(dKey(), D); }
 function changed() { D.dirty = true; D.v = (D.v || 0) + 1; saveDraft(); schedule(1500); }
@@ -363,17 +396,20 @@ function renderTrips() {
   $('trips').innerHTML = R.trips.map((t, i) => `
   <section class="trip">
     <h2>第 ${i+1} 車次${R.trips.length > 1 ? `<button class="del" data-act="delTrip" data-i="${i}" type="button">刪除車次</button>` : ''}</h2>
-    <div class="grid">
-      <label>半拖車車號<select data-k="trailer" data-i="${i}">${opts(TR, t.trailer, '選擇板台')}</select></label>
-      <label>載重（公斤）<input data-k="load" data-i="${i}" inputmode="numeric" pattern="[0-9]*" value="${esc(t.load)}" placeholder="空車免填"></label>
-    </div>
-    <label style="margin-top:12px">蓋帆布
-      <div class="seg-toggle"><button type="button" data-act="tarp" data-i="${i}" data-v="1" aria-pressed="${!!t.tarp}">有</button><button type="button" data-act="tarp" data-i="${i}" data-v="0" aria-pressed="${!t.tarp}">無</button></div>
+    <label>載運貨物
+      <div class="seg-toggle c3">${CARGO.map(c => `<button type="button" data-act="cargo" data-i="${i}" data-v="${c}" aria-pressed="${t.cargo === c}">${c}</button>`).join('')}</div>
     </label>
+    <div class="grid" style="margin-top:12px">
+      <label>半拖車車號<select data-k="trailer" data-i="${i}">${opts(TR, t.trailer, '選擇板台')}</select></label>
+      <label>載重（公斤）<input data-k="load" data-i="${i}" inputmode="numeric" pattern="[0-9]*" value="${t.cargo === '空車' ? '' : esc(t.load)}" placeholder="${t.cargo === '空車' ? '空車不用填' : '例如 25000'}"${t.cargo === '空車' ? ' disabled' : ''}></label>
+    </div>
     ${t.segs.map((g, j) => `
     <div class="seg">
       <h3>第 ${j+1} 段 ${shop(g.to) ? '<span class="tag">保養行程</span>' : ''}
         ${t.segs.length > 1 ? `<button class="del" data-act="delSeg" data-i="${i}" data-j="${j}" type="button">刪除</button>` : ''}</h3>
+      ${j === Math.min(1, t.segs.length - 1) ? `<label style="margin-bottom:12px">蓋帆布
+        <div class="seg-toggle"><button type="button" data-act="tarp" data-i="${i}" data-v="1" aria-pressed="${!!t.tarp}">有</button><button type="button" data-act="tarp" data-i="${i}" data-v="0" aria-pressed="${!t.tarp}">無</button></div>
+      </label>` : ''}
       <div class="grid">
         ${['from','to'].map(f => `<label>${f === 'from' ? '起點' : '目的地'}${g[f+'By'] === 'gps' ? ' <span class="tag gps">GPS</span>' : g[f+'By'] === 'sim' ? ' <span class="tag gps">模擬定位</span>' : ''}
           <div class="row"><select data-k="${f}" data-i="${i}" data-j="${j}">${opts(PL, g[f], '選擇地點')}</select>
@@ -404,6 +440,7 @@ function check(full) {
   }
   R.trips.forEach((t, i) => {
     if (full && !t.trailer) errs.push(`第 ${i+1} 車次：請選擇半拖車車號`);
+    if (full && !t.cargo) errs.push(`第 ${i+1} 車次：請選擇載運貨物`);
     t.segs.forEach((g, j) => {
       const m = [];
       if (g.dep && g.arr && g.arr <= g.dep) m.push('到達時間要晚於開出時間');
@@ -420,8 +457,8 @@ function renderDone() {
   const R = D.report;
   $('done').hidden = false;
   $('doneAt').textContent = D.dirty ? '修改待上傳' : (D.savedAt ? `已上傳 ${tm(D.savedAt)}` : '');
-  const head = ['車次','半拖車','載重(kg)','蓋帆布','段','起點','目的地','開出','到達','類別'];
-  const rows = R.trips.flatMap((t, i) => t.segs.map((g, j) => [i+1, t.trailer, t.load, t.tarp ? '有' : '無', j+1, g.from, g.to, g.dep, g.arr, shop(g.to) ? '保養' : '運送']));
+  const head = ['車次','貨物','半拖車','載重(kg)','蓋帆布','段','起點','目的地','開出','到達','類別'];
+  const rows = R.trips.flatMap((t, i) => t.segs.map((g, j) => [i+1, t.cargo || '', t.trailer, t.load, t.tarp ? '有' : '無', j+1, g.from, g.to, g.dep, g.arr, shop(g.to) ? '保養' : '運送']));
   $('tbl').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   $('nextDay').hidden = !(R.date !== today() && !D.dirty);
 }
@@ -439,10 +476,23 @@ document.addEventListener('input', e => {
   if (el.tagName === 'SELECT') renderTrips(); else check(tries);
 });
 
+// ── 字體大小 ──
+function showFs() { document.querySelectorAll('.fs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fs === document.documentElement.dataset.fs))); }
+document.querySelectorAll('.fs button').forEach(b => b.addEventListener('click', () => {
+  document.documentElement.dataset.fs = b.dataset.fs;
+  try { localStorage.setItem('tr-fs', b.dataset.fs); } catch (e) {}
+  showFs();
+}));
+showFs();
+$('openSet').addEventListener('click', () => { $('setView').hidden = false; document.body.style.overflow = 'hidden'; $('closeSet').focus(); });
+$('closeSet').addEventListener('click', () => { $('setView').hidden = true; document.body.style.overflow = ''; $('openSet').focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('setView').hidden) $('closeSet').click(); });
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !D) return;
   const R = D.report, i = +b.dataset.i, j = +b.dataset.j, a = b.dataset.act;
-  if (a === 'tarp') { R.trips[i].tarp = b.dataset.v === '1'; changed(); renderTrips(); }
+  if (a === 'cargo') { const t = R.trips[i]; t.cargo = b.dataset.v; if (t.cargo === '空車') t.load = ''; changed(); renderTrips(); }
+  else if (a === 'tarp') { R.trips[i].tarp = b.dataset.v === '1'; changed(); renderTrips(); }
   else if (a === 'now') { const t = hm(new Date()); R.trips[i].segs[j][b.dataset.f] = t; changed(); renderTrips(); syncNow(); toast(`已記錄${b.dataset.f === 'dep' ? '開出' : '到達'}時間 ${t}`); }
   else if (a === 'gps') locate(b, i, j, b.dataset.f);
   else if (a === 'addSeg') { const t = R.trips[i]; t.segs.push(newSeg(t.segs[t.segs.length - 1].to)); changed(); renderTrips(); }
