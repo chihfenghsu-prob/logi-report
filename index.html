@@ -37,7 +37,11 @@ label>select,label>input,label>.row{margin-top:4px}
 select,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:8px 10px}
 select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .row{display:flex;gap:8px}
-.row>select,.row>input{flex:1}
+.row>select,.row>input{flex:1;min-width:0}
+.row.tcol{flex-direction:column}
+.row.tcol>button.now{justify-content:center;width:100%}
+input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;line-height:30px}
+input[type=time]::-webkit-date-and-time-value{text-align:left}
 button{font:inherit;font-weight:700;border-radius:10px;min-height:48px;padding:0 14px;cursor:pointer;border:1.5px solid var(--teal);background:transparent;color:var(--teal)}
 button.solid{background:var(--teal);color:var(--tealink)}
 button.pin{width:48px;padding:0;flex:none;display:grid;place-items:center}
@@ -375,7 +379,7 @@ function renderTrips() {
           <div class="row"><select data-k="${f}" data-i="${i}" data-j="${j}">${opts(PL, g[f], '選擇地點')}</select>
           <button class="pin" type="button" data-act="gps" data-f="${f}" data-i="${i}" data-j="${j}" aria-label="用定位帶入${f === 'from' ? '起點' : '目的地'}">${pinSvg}</button></div></label>`).join('')}
         ${['dep','arr'].map(f => `<label>${f === 'dep' ? '開出時間' : '到達時間'}
-          <div class="row"><input type="time" data-k="${f}" data-i="${i}" data-j="${j}" value="${esc(g[f])}">
+          <div class="row tcol"><input type="time" data-k="${f}" data-i="${i}" data-j="${j}" value="${esc(g[f])}">
           <button type="button" class="now ${g[f] ? '' : 'solid'}" data-act="now" data-f="${f}" data-i="${i}" data-j="${j}" aria-label="${f === 'dep' ? '開出時間' : '到達時間'}填入現在時間">${clockSvg}現在時間</button></div></label>`).join('')}
       </div>
       <div class="err" data-err="${i}-${j}"></div>
